@@ -39,13 +39,22 @@ const buildTxSchema = z.object({
   hedgeStakeUsd: z.number().min(0),
 });
 
+function getDevnetSafeRpcUrl(): string {
+  const cluster = process.env.NEXT_PUBLIC_SOLANA_CLUSTER || "devnet";
+  const configured = process.env.NEXT_PUBLIC_SOLANA_RPC_URL?.trim();
+  if (
+    configured &&
+    (cluster === "mainnet-beta" || !configured.toLowerCase().includes("mainnet"))
+  ) {
+    return configured;
+  }
+  return "https://api.devnet.solana.com";
+}
+
 export const buildDevnetTransactionAction = authActionClient
   .inputSchema(buildTxSchema)
   .action(async ({ parsedInput, ctx }) => {
-    const connection = new Connection(
-      process.env.NEXT_PUBLIC_SOLANA_RPC_URL || "https://api.devnet.solana.com",
-      "confirmed"
-    );
+    const connection = new Connection(getDevnetSafeRpcUrl(), "confirmed");
 
     const payer = new PublicKey(ctx.walletAddress);
     const { tx, onchainPositionId } = await buildDevnetHedgedOrderTransaction({
