@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment variables (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database & order data
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Anchor / Rust build artifacts & keypairs
+anchor/target/
+anchor/.anchor/
+target/
+**/*-keypair.json
+
+# Logs & caches
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

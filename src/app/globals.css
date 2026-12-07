@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Institutional Paper Light Theme */
+:root {
+  --radius: 0.375rem;
+  --background: #ffffff;
+  --foreground: #0b0d11;
+  --card: #f8f9fb;
+  --card-foreground: #0b0d11;
+  --popover: #ffffff;
+  --popover-foreground: #0b0d11;
+  --primary: #0b0d11;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f3f6;
+  --secondary-foreground: #14181f;
+  --muted: #f3f4f7;
+  --muted-foreground: #626b7a;
+  --accent: #eef0f4;
+  --accent-foreground: #0b0d11;
+  --destructive: #c82829;
+  --destructive-foreground: #ffffff;
+  --border: #e3e6ec;
+  --input: #d8dce4;
+  --ring: #0b0d11;
+  --positive: #0d8a5c;
+  --negative: #c82829;
+}
+
+/* Sophisticated Obsidian Dark Theme */
+.dark {
+  --background: #090a0d;
+  --foreground: #f2f4f8;
+  --card: #0e1015;
+  --card-foreground: #f2f4f8;
+  --popover: #11141b;
+  --popover-foreground: #f2f4f8;
+  --primary: #f2f4f8;
+  --primary-foreground: #090a0d;
+  --secondary: #161922;
+  --secondary-foreground: #e5e8ef;
+  --muted: #14171f;
+  --muted-foreground: #858d9d;
+  --accent: #1a1e28;
+  --accent-foreground: #f2f4f8;
+  --destructive: #dc4c4c;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.085);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(242, 244, 248, 0.35);
+  --positive: #22b07d;
+  --negative: #e05252;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-foreground selection:text-background overflow-x-hidden;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+}
+
+/* Crisp monochrome Solana Wallet Adapter button matching terminal height */
+.wallet-adapter-button-trigger {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 5px !important;
+  font-family: var(--font-roboto), sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 1px solid var(--border) !important;
+  transition: opacity 140ms ease !important;
+}
+
+.wallet-adapter-button-trigger:hover {
+  opacity: 0.88 !important;
+  background-color: var(--primary) !important;
+}
+
+.wallet-adapter-button-start-icon {
+  width: 14px !important;
+  height: 14px !important;
+  margin-right: 6px !important;
+}
