@@ -55,9 +55,8 @@
     "node": "24.x"
   },
   "overrides": {
-    "uuid": "9.0.1",
-    "rpc-websockets": {
-      "uuid": "9.0.1"
+    "@solana/web3.js": {
+      "rpc-websockets": "9.2.0"
     }
   }
 }
