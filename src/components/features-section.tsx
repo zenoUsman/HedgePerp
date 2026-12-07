@@ -29,8 +29,8 @@ const CAPABILITIES = [
     icon: Lock,
     title: "NaCl wallet-authenticated ledger",
     description:
-      "Ed25519 signature verification via tweetnacl gates every profile read, order creation, and position close in SQLite through typed server actions.",
-    meta: "Zod + next-safe-action",
+      "Ed25519 signature verification via tweetnacl gates",
+    meta: "TweetNaCl + Ledger",
   },
 ];
 
@@ -54,11 +54,9 @@ export function FeaturesSection() {
             return (
               <div
                 key={item.title}
-                className={`flex flex-col justify-between gap-6 p-6 ${
-                  idx > 0 ? "lg:border-l" : ""
-                } ${idx % 2 === 1 ? "sm:border-l lg:border-l" : ""} ${
-                  idx >= 2 ? "sm:border-t lg:border-t-0" : ""
-                }`}
+                className={`flex flex-col justify-between gap-6 p-6 ${idx > 0 ? "lg:border-l" : ""
+                  } ${idx % 2 === 1 ? "sm:border-l lg:border-l" : ""} ${idx >= 2 ? "sm:border-t lg:border-t-0" : ""
+                  }`}
               >
                 <div className="space-y-3">
                   <Icon className="h-4 w-4 text-foreground" />
